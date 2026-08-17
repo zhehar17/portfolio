@@ -1,0 +1,81 @@
+---
+import astroLogo from '../assets/astro.svg';
+---
+
+<header class="topbar" aria-label="Site navigation">
+	<a class="home-link" href="/" aria-label="Go to homepage">
+		<img src={astroLogo.src} width="96" height="40" alt="Astro logo" />
+	</a>
+
+	<a class="resume-button" href="public/Harry_Zheng_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume">
+		View resume
+	</a>
+</header>
+
+<style>
+	.topbar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
+		background: rgba(248, 250, 252, 0.82);
+		backdrop-filter: blur(18px);
+		border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+	}
+
+	.home-link {
+		display: inline-flex;
+		align-items: center;
+		text-decoration: none;
+	}
+
+	.home-link img {
+		display: block;
+		height: auto;
+		width: 96px;
+	}
+
+	.resume-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.8rem 1rem;
+		border-radius: 999px;
+		text-decoration: none;
+		font: inherit;
+		font-weight: 600;
+		color: #ffffff;
+		background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+		box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+		transition:
+			transform 0.2s ease,
+			box-shadow 0.2s ease,
+			opacity 0.2s ease;
+	}
+
+	.resume-button:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+	}
+
+	.resume-button svg {
+		width: 1rem;
+		height: 1rem;
+		flex: none;
+	}
+
+	@media (max-width: 640px) {
+		.topbar {
+			padding: 0.9rem 1rem;
+		}
+
+		.resume-button {
+			padding: 0.75rem 0.9rem;
+			font-size: 0.95rem;
+		}
+	}
+</style>
